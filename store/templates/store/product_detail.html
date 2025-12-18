@@ -1,0 +1,125 @@
+{% extends 'store/base.html' %}
+
+{% block content %}
+<div class="product-detail">
+    <div class="detail-image">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% else %}
+        <div class="no-image">No Image</div>
+        {% endif %}
+    </div>
+    <div class="detail-info">
+        <div class="detail-category">{{ product.category.name }}</div>
+        <h1>{{ product.name }}</h1>
+        <div class="detail-price">${{ product.price }}</div>
+        <p class="detail-description">{{ product.description }}</p>
+
+        <form action="{% url 'add_to_cart' product.id %}" method="post">
+            {% csrf_token %}
+
+            <div class="variant-selectors">
+                <div class="selector-group">
+                    <label>Size:</label>
+                    <select name="size">
+                        {% for size in product.get_size_list %}
+                        <option value="{{ size }}">{{ size }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="selector-group">
+                    <label>Color:</label>
+                    <select name="color">
+                        {% for color in product.get_color_list %}
+                        <option value="{{ color }}">{{ color }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-large">Add to Cart</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .variant-selectors {
+        margin-bottom: 20px;
+        display: flex;
+        gap: 20px;
+    }
+
+    .selector-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #555;
+    }
+
+    .selector-group select {
+        padding: 8px;
+        border-radius: 4px;
+        border: 1px solid #ddd;
+        min-width: 100px;
+    }
+
+    .product-detail {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        margin-top: 50px;
+        background: white;
+        padding: 50px;
+        border-radius: 8px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .detail-image img {
+        width: 100%;
+        border-radius: 8px;
+    }
+
+    .detail-category {
+        font-size: 1rem;
+        color: #999;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+    }
+
+    .detail-info h1 {
+        font-size: 2.5rem;
+        margin: 0 0 20px 0;
+        color: #2c3e50;
+    }
+
+    .detail-price {
+        font-size: 2rem;
+        color: #e74c3c;
+        margin-bottom: 30px;
+        font-weight: 600;
+    }
+
+    .detail-description {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    .btn-large {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        border: none;
+    }
+
+    @media (max-width: 768px) {
+        .product-detail {
+            grid-template-columns: 1fr;
+            padding: 20px;
+        }
+    }
+</style>
+{% endblock %}
